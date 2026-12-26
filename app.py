@@ -153,10 +153,10 @@ with tab_pred:
 
     pcol1, pcol2, pcol3 = st.columns([1.2, 1.2, 2.6])
     with pcol1:
-        if st.button("🔴 Isi Contoh: Risiko Pindah Tinggi", use_container_width=True):
+        if st.button("🔴 Isi Contoh: Risiko Pindah Tinggi", width="stretch"):
             st.session_state.preset = "high_risk"
     with pcol2:
-        if st.button("🟢 Isi Contoh: Cenderung Bertahan", use_container_width=True):
+        if st.button("🟢 Isi Contoh: Cenderung Bertahan", width="stretch"):
             st.session_state.preset = "low_risk"
 
     if st.session_state.preset == "high_risk":
@@ -329,7 +329,7 @@ with tab_pred:
                 step=1,
             )
 
-        submitted = st.form_submit_button("🚀 Jalankan Prediksi Keinginan Pindah Kerja", use_container_width=True, type="primary")
+        submitted = st.form_submit_button("🚀 Jalankan Prediksi Keinginan Pindah Kerja", width="stretch", type="primary")
 
     if submitted:
         input_df = pd.DataFrame(
@@ -418,7 +418,7 @@ with tab_pred:
             plt.close(fig_prob)
 
         with st.expander("🔍 Lihat Ringkasan Data Input yang Diproses Pipeline"):
-            st.dataframe(input_df, use_container_width=True)
+            st.dataframe(input_df, width="stretch")
 
 # =============================================================================
 # TAB 2: EVALUASI & PERBANDINGAN 9 MODEL
@@ -429,7 +429,7 @@ with tab_eval:
     comp_df = pd.DataFrame(metadata["comparison_table"])
     st.dataframe(
         comp_df.style.highlight_max(subset=["Accuracy", "Precision", "Recall", "F1-Score"], color="#d4edda"),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -459,7 +459,7 @@ with tab_eval:
         st.markdown("#### Top 12 Feature Importance (Model Terbaik)")
         fi_df = pd.DataFrame(metadata["feature_importance"])
         fig2, ax2 = plt.subplots(figsize=(6.5, 4.3))
-        sns.barplot(data=fi_df, x="Importance", y="Fitur", palette="magma", ax=ax2)
+        sns.barplot(data=fi_df, x="Importance", y="Fitur", hue="Fitur", palette="magma", legend=False, ax=ax2)
         for i, v in enumerate(fi_df["Importance"]):
             ax2.text(v + 0.002, i, f"{v:.3f}", va="center", fontsize=8)
         ax2.set_xlim(0, fi_df["Importance"].max() * 1.18)
@@ -521,7 +521,7 @@ with tab_info:
         columns=["Nama Fitur", "Tipe", "Keterangan"],
     )
     st.markdown("### Daftar 17 Fitur Prediktor yang Digunakan Model")
-    st.dataframe(feature_desc, use_container_width=True, hide_index=True)
+    st.dataframe(feature_desc, width="stretch", hide_index=True)
 
     st.markdown("### Best Hyperparameters (Tuned Random Forest)")
     st.json(metadata["best_params"])
