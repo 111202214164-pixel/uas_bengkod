@@ -1,0 +1,180 @@
+{
+  "student_name": "Dimas Nugroho Hutomo",
+  "student_nim": "A11.2022.14164",
+  "best_model_name": "Random Forest (Hyperparameter Tuned)",
+  "best_params": {
+    "n_estimators": 250,
+    "min_samples_split": 5,
+    "min_samples_leaf": 4,
+    "max_depth": 16,
+    "class_weight": "balanced"
+  },
+  "best_metrics": {
+    "accuracy": 0.8426,
+    "precision": 0.6702,
+    "recall": 0.7257,
+    "f1_score": 0.6968
+  },
+  "dataset_summary": {
+    "raw_rows": 25000,
+    "raw_cols": 27,
+    "duplicates_removed": 5842,
+    "clean_rows": 19158,
+    "selected_features": [
+      "indeks_pembangunan_kota",
+      "jenis_kelamin",
+      "pengalaman_relevan",
+      "status_kuliah",
+      "pendidikan",
+      "jurusan",
+      "lama_pengalaman_thn",
+      "ukuran_perusahaan",
+      "tipe_perusahaan",
+      "jeda_pindah_kerja_thn",
+      "jam_pelatihan",
+      "jumlah_modul_selesai",
+      "skor_kepuasan_kerja",
+      "persentase_kenaikan_gaji",
+      "akses_lamaran_linkedin",
+      "estimasi_gaji_bulanan_juta",
+      "sertifikasi_it"
+    ],
+    "target_distribution_clean": {
+      "tidak_pindah": 14381,
+      "ingin_pindah": 4777
+    }
+  },
+  "comparison_table": [
+    {
+      "Skenario": "1. Direct Modeling",
+      "Kategori Model": "Konvensional",
+      "Model": "Logistic Regression",
+      "Accuracy": 0.7928,
+      "Precision": 0.6306,
+      "Recall": 0.4182,
+      "F1-Score": 0.5029
+    },
+    {
+      "Skenario": "1. Direct Modeling",
+      "Kategori Model": "Ensemble Bagging",
+      "Model": "Random Forest",
+      "Accuracy": 0.9476,
+      "Precision": 0.9189,
+      "Recall": 0.8675,
+      "F1-Score": 0.8924
+    },
+    {
+      "Skenario": "1. Direct Modeling",
+      "Kategori Model": "Ensemble Voting",
+      "Model": "Voting Classifier (LR+KNN+DT)",
+      "Accuracy": 0.8828,
+      "Precision": 0.8743,
+      "Recall": 0.6217,
+      "F1-Score": 0.7267
+    },
+    {
+      "Skenario": "2. Preprocessing",
+      "Kategori Model": "Konvensional",
+      "Model": "Logistic Regression",
+      "Accuracy": 0.7959,
+      "Precision": 0.5656,
+      "Recall": 0.7812,
+      "F1-Score": 0.6561
+    },
+    {
+      "Skenario": "2. Preprocessing",
+      "Kategori Model": "Ensemble Bagging",
+      "Model": "Random Forest",
+      "Accuracy": 0.8502,
+      "Precision": 0.7773,
+      "Recall": 0.5592,
+      "F1-Score": 0.6504
+    },
+    {
+      "Skenario": "2. Preprocessing",
+      "Kategori Model": "Ensemble Voting",
+      "Model": "Voting Classifier (LR+KNN+DT)",
+      "Accuracy": 0.8202,
+      "Precision": 0.6385,
+      "Recall": 0.6419,
+      "F1-Score": 0.6402
+    },
+    {
+      "Skenario": "3. Hyperparameter Tuning",
+      "Kategori Model": "Konvensional",
+      "Model": "Logistic Regression",
+      "Accuracy": 0.7954,
+      "Precision": 0.5648,
+      "Recall": 0.7801,
+      "F1-Score": 0.6552
+    },
+    {
+      "Skenario": "3. Hyperparameter Tuning",
+      "Kategori Model": "Ensemble Bagging",
+      "Model": "Random Forest",
+      "Accuracy": 0.8426,
+      "Precision": 0.6702,
+      "Recall": 0.7257,
+      "F1-Score": 0.6968
+    },
+    {
+      "Skenario": "3. Hyperparameter Tuning",
+      "Kategori Model": "Ensemble Voting",
+      "Model": "Voting Classifier (LR+KNN+DT)",
+      "Accuracy": 0.8325,
+      "Precision": 0.6481,
+      "Recall": 0.7173,
+      "F1-Score": 0.6809
+    }
+  ],
+  "feature_importance": [
+    {
+      "Fitur": "akses_lamaran_linkedin",
+      "Importance": 0.21327910122730623
+    },
+    {
+      "Fitur": "skor_kepuasan_kerja",
+      "Importance": 0.1859395941215635
+    },
+    {
+      "Fitur": "indeks_pembangunan_kota",
+      "Importance": 0.15489273143762264
+    },
+    {
+      "Fitur": "persentase_kenaikan_gaji",
+      "Importance": 0.11039680223813778
+    },
+    {
+      "Fitur": "estimasi_gaji_bulanan_juta",
+      "Importance": 0.06148434097654912
+    },
+    {
+      "Fitur": "jam_pelatihan",
+      "Importance": 0.043470815708482984
+    },
+    {
+      "Fitur": "lama_pengalaman_thn",
+      "Importance": 0.040842116025684445
+    },
+    {
+      "Fitur": "ukuran_perusahaan",
+      "Importance": 0.040172852084187034
+    },
+    {
+      "Fitur": "jumlah_modul_selesai",
+      "Importance": 0.03355615160491901
+    },
+    {
+      "Fitur": "jeda_pindah_kerja_thn",
+      "Importance": 0.01792726281521324
+    },
+    {
+      "Fitur": "pendidikan",
+      "Importance": 0.01758750104638231
+    },
+    {
+      "Fitur": "status_kuliah_Kuliah penuh waktu",
+      "Importance": 0.012990618238381558
+    }
+  ]
+}
